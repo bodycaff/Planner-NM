@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +18,14 @@ jobs:
       - run: npx cap add android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Planner-NM.apk
       - uses: actions/upload-artifact@v4
         with:
           name: planner-nm-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Planner-NM.apk
+      - name: Publicar como release (download direto do APK)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" Planner-NM.apk --title "Planner NM $TAG" --notes "APK para instalar no Android." --latest
