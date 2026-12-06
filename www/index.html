@@ -88,7 +88,11 @@ textarea:focus,input.t:focus{background:color-mix(in srgb,var(--a) 7%,transparen
 .cell .n{font-size:1.8cqw;padding:.5cqw .8cqw 0;cursor:pointer;width:max-content;color:var(--a);font-weight:600}
 .cell.out{background:#fafbfc}.cell.today .n{background:var(--a);color:#fff;border-radius:99px;margin:.4cqw;padding:.1cqw .9cqw}
 .cell.hol{background:color-mix(in srgb,var(--a) 8%,#fff)}.cell .hl{font-size:1.05cqw;color:var(--a);padding:0 .8cqw;line-height:1.15;font-weight:600}
-.mm td.hd{color:var(--s);font-weight:700;box-shadow:inset 0 -.25cqw 0 var(--s)}
+.mm td.hd{background:color-mix(in srgb,var(--s) 26%,#fff);color:#1d1f22;font-weight:700}
+.mm td.hd.td{background:var(--s);color:#fff}
+.mm ul{list-style:none;margin:.8cqw 0 0;padding:0;font-size:1.1cqw;line-height:1.35;color:#555}
+.mm li b{color:var(--s);display:inline-block;min-width:2.6cqw}
+.list .mm ul{font-size:11.5px;margin-top:6px}.list .mm li b{min-width:20px}
 .holb{text-align:center;color:var(--a);font-weight:600;margin:-1.2cqw 0 1.4cqw;font-size:1.7cqw}
 .regl{color:#6b7178}.regl select{font-size:inherit;border:1px solid #d4d8dd;border-radius:6px;padding:.2em .4em;background:#fff;color:#333}
 .list .regl{color:var(--mut);font-size:15px}.list .regl select{font-size:16px;height:40px;background:var(--bar);color:var(--ink);border-color:var(--line)}
@@ -351,7 +355,8 @@ function miniMonth(y,m){
   const c=monthCells(y,m);let rows='';
   for(let r=0;r<6;r++){const w=c.slice(r*7,r*7+7);const f=w.find(Boolean);
     rows+=`<tr><td class="w">${f?isoWeek(new Date(y,m,f))[1]:''}</td>`+w.map(d=>`<td ${d?`data-go="${y}-${m}-${d}"`:''} class="${d&&isToday(y,m,d)?'td':''} ${d&&hol(y,m,d)?'hd':''}" ${d&&hol(y,m,d)?`title="${hol(y,m,d)}"`:''}>${d||''}</td>`).join('')+'</tr>'}
-  return `<div class="mm" style="--s:${SEASON[seasonOf(m)].a}"><h3 data-mo="${y}-${m}">${MON[m]}</h3><table><tr><th></th>${DW.map(d=>`<th>${d[0]}</th>`).join('')}</tr>${rows}</table></div>`;
+  const hl=Object.entries(hols(y)).filter(([k])=>+k.split('-')[0]===m).map(([k,n])=>[+k.split('-')[1],n]).sort((p,q)=>p[0]-q[0]);
+  return `<div class="mm" style="--s:${SEASON[seasonOf(m)].a}"><h3 data-mo="${y}-${m}">${MON[m]}</h3><table><tr><th></th>${DW.map(d=>`<th>${d[0]}</th>`).join('')}</tr>${rows}</table>${hl.length?`<ul>${hl.map(([d,n])=>`<li><b>${d}</b>${n}</li>`).join('')}</ul>`:''}</div>`;
 }
 let book=null;
 const V={
