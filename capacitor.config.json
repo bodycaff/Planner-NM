@@ -1,0 +1,6 @@
+{
+  "appId": "com.nm.planner",
+  "appName": "Planner NM",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
