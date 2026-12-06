@@ -100,6 +100,7 @@ textarea:focus,input.t:focus{background:color-mix(in srgb,var(--a) 7%,transparen
 .list .regl{color:var(--mut);font-size:15px}.list .regl select{font-size:16px;height:40px;background:var(--bar);color:var(--ink);border-color:var(--line)}
 .mm td.lv{background:#ffe08a;color:#5c4200;font-weight:700;border-radius:.6cqw}.mm td.lv.hd{background:linear-gradient(135deg,#ffe08a 50%,color-mix(in srgb,var(--s) 30%,#fff) 50%)}
 .lvt{color:#9a6b00!important}.cell.lvc{background:#fff6d6}
+.bkp{font-size:14px;color:var(--mut);margin:4px 0 10px}.ib.wide{width:100%;margin:4px 0}
 .lvs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.lvk{flex:1;min-width:130px;background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:12px;padding:10px 12px}
 .lvk b{display:block;font-size:28px;line-height:1.1;color:var(--acc)}.lvk span{font-size:13px;color:var(--mut)}
 .lvform{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.lvform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}.lvform .w{grid-column:1/-1}
@@ -233,6 +234,7 @@ const I={
  hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V3.5a1.5 1.5 0 0 1 3 0V11M14 11V5a1.5 1.5 0 0 1 3 0v8M17 10a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3 15a1.5 1.5 0 0 1 2.3-2L8 15"/>',
  listi:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',pagei:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
  leave:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 3v17a2 2 0 0 1-4 0"/>',
+ backup:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
 };
 const ic=(n,l)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>${l?`<span>${l}</span>`:''}`;
@@ -276,7 +278,7 @@ function theme(){
 }
 
 /* ---------- navigation ---------- */
-const NAV=[['today','Hoje'],['week','Semana'],['month','Mês'],['year','Ano'],['leave','Férias'],['goals','Objetivos'],['income','Rendimento'],['book','Caderno']];
+const NAV=[['today','Hoje'],['week','Semana'],['month','Mês'],['year','Ano'],['leave','Férias'],['goals','Objetivos'],['income','Rendimento'],['book','Caderno'],['backup','Cópia']];
 function rail(){$('rail').innerHTML='<div class="logo">NM</div>'+(window.APP_VERSION?`<div class="ver">v${String(window.APP_VERSION).replace(/[^0-9.]/g,'')}</div>`:'')+NAV.map(([v,l])=>`<button class="nv ${S.view===v?'on':''}" data-nv="${v}">${ic(v)}<span>${l}</span></button>`).join('')}
 function header(){
   const d=S.d;let t='',s='';
@@ -284,11 +286,12 @@ function header(){
   else if(S.view==='week'){const[wy,w]=isoWeek(d);const mo=weekMonday(wy,w),su=new Date(mo.getFullYear(),mo.getMonth(),mo.getDate()+6);t=`Semana ${w}`;s=`${mo.getDate()} ${MS[mo.getMonth()]} – ${su.getDate()} ${MS[su.getMonth()]} ${su.getFullYear()}`}
   else if(S.view==='month'){t=`${MON[S.m]} ${S.y}`;s=SEASON[seasonOf(S.m)].n}
   else if(S.view==='book'){t=NB?curBk().name:'Caderno';s=book?`Página ${S.pg+1} de ${book.length}`:''}
+  else if(S.view==='backup'){t='Cópia de segurança';s='Guardar e repor as tuas notas'}
   else{t={year:'Ano',leave:'Férias',goals:'Objetivos',income:'Rendimento'}[S.view]+' '+S.y;s=SEASON[seasonOf(T.m)].n}
   const today=!(S.view==='today'||(S.view==='day'&&isToday(d.getFullYear(),d.getMonth(),d.getDate())));
   $('hdr').innerHTML=`<button class="ib" data-h="-1" aria-label="Anterior">${ic('prev')}</button>
    <div class="ttl">${t}<small>${s}</small></div>
-   <span class="st" id="st"></span>${S.view!=='book'&&S.view!=='leave'?`<button class="ib" data-h="lay" title="${listMode()?'Ver como página':'Ver como lista'}" aria-label="Mudar formato">${ic(listMode()?'pagei':'listi')}</button>`:''}${today?'<button class="ib acc" data-h="today">Hoje</button>':''}
+   <span class="st" id="st"></span>${S.view!=='book'&&S.view!=='leave'&&S.view!=='backup'?`<button class="ib" data-h="lay" title="${listMode()?'Ver como página':'Ver como lista'}" aria-label="Mudar formato">${ic(listMode()?'pagei':'listi')}</button>`:''}${today?'<button class="ib acc" data-h="today">Hoje</button>':''}
    <button class="ib" data-h="1" aria-label="Seguinte">${ic('next')}</button>`;status();
 }
 function step(n){
@@ -452,8 +455,15 @@ L.leave=()=>({key:S.y+'-leave',html:
   card('MARCAR FÉRIAS',`<div class="lvform"><label>Início<input type="date" id="lvf" min="${S.y}-01-01" max="${S.y}-12-31" value="${S.y}-${pad(S.y===T.y?T.m+1:1)}-${pad(S.y===T.y?T.d:1)}"></label><label>Fim<input type="date" id="lvt" min="${S.y}-01-01"></label><label class="w">Descrição<input class="t" id="lvl" placeholder="ex.: Portugal, Natal…" maxlength="40"></label><button class="ib acc" id="lvadd">${ic('plus')} Adicionar</button></div><div id="lverr" style="color:#c0392b;font-size:14px;min-height:18px"></div>`)+
   card('AS MINHAS FÉRIAS',`<div id="lvlist"></div>`)+
   `<div class="card"><div class="tlabel" style="padding:0">Os dias úteis não contam fins de semana nem feriados. As férias aparecem no Ano, Mês, Semana e Dia.</div></div>`});
+L.backup=()=>({key:'ui-backup',html:
+  card('GUARDAR CÓPIA',`<p class="bkp">Cria um ficheiro com todas as tuas notas, objetivos, férias, rendimento e o caderno (incluindo a escrita à mão). Guarda-o no Google Drive ou no computador.</p>
+   <div class="bkp" id="bklast"></div><button class="ib acc wide" id="bkexp">${ic('backup')} Criar cópia de segurança</button>
+   <div id="bkmsg" class="bkp" role="status"></div><div id="bkfall" style="display:none"><textarea id="bktxt" readonly style="height:120px;font-size:12px;border:1px solid var(--line)"></textarea><button class="ib wide" id="bkcopy">Copiar texto da cópia</button></div>`)+
+  card('REPOR CÓPIA',`<p class="bkp">Escolhe um ficheiro de cópia (.json). As páginas que estão na cópia substituem as atuais com o mesmo nome; o resto fica como está.</p>
+   <label class="ib wide" style="cursor:pointer">Escolher ficheiro…<input type="file" id="bkfile" accept="application/json,.json,text/plain" style="display:none"></label>
+   <div id="bkinfo" class="bkp" role="status"></div>`)});
 L.today=L.day;
-const listMode=()=>S.view==='leave'||S.view!=='book'&&(S.layout==='list'||(S.layout!=='page'&&innerWidth<600));
+const listMode=()=>S.view==='leave'||S.view==='backup'||S.view!=='book'&&(S.layout==='list'||(S.layout!=='page'&&innerWidth<600));
 addEventListener('resize',()=>{const lm=listMode();if(lm!==lastLM)show()});let lastLM=null;
 
 /* ---------- notebook: named blocks of pages ---------- */
@@ -523,6 +533,7 @@ async function show_(){
     b.onclick=()=>{data.text[f]=((data.text[f]||0)+1)%STAT.length;set();save(key)}});
   if(S.view==='income')totals(data);
   if(S.view==='leave')leaveUI(data);
+  if(S.view==='backup')return backupUI();
   if(lm){if(data.ink.length)pg.insertAdjacentHTML('afterbegin','<div class="card" style="font-size:13px;color:var(--mut)">Esta página tem escrita à mão — muda para o modo Página para a ver.</div>');return}
   const c=pg.querySelector('canvas');c.dataset.k=key;setActive(c);bindInk(c);sizeCanvas(c);
 }
@@ -656,6 +667,56 @@ function loginUI(auth){return new Promise(res=>{
   $('lnew').onclick=async()=>{err('');try{done(await auth.createUserWithEmailAndPassword(em(),pw()))}catch(x){err(msg(x))}};
   $('lrst').onclick=async()=>{if(!em())return err('Escreve o teu email primeiro.');try{await auth.sendPasswordResetEmail(em());err('Enviámos um email para repores a palavra-passe.')}catch(x){err(msg(x))}};
 })}
+
+/* ---------- backup: export / restore everything ---------- */
+const CAP=window.Capacitor&&window.Capacitor.Plugins;
+async function flushAll(){for(const k in timers){clearTimeout(timers[k]);delete timers[k];await flush(k)}}
+async function allData(){
+  await flushAll();const out={};
+  if(mode==='db'){
+    try{const r=await col.get();const docs=Array.isArray(r)?r:(r&&r.docs)||[];
+      for(const d of docs){const id=d.id||d.key||(d.ref&&d.ref.id);const v=typeof d.data==='function'?d.data():(d.data&&typeof d.data==='object'?d.data:d);if(id&&v)out[id]={text:v.text||{},ink:Array.isArray(v.ink)?v.ink:[]}}}catch(e){console.warn(e)}
+    for(const k in cache){const c=cache[k];if(!out[k]&&!k.startsWith('ui-')&&(c.ink.length||Object.keys(c.text).length))out[k]={text:c.text,ink:c.ink}}
+  }else if(ls){for(let i=0;i<ls.length;i++){const k=ls.key(i);if(k&&k.startsWith('planner:')&&!k.startsWith('planner:ui'))try{const v=JSON.parse(ls.getItem(k));out[k.slice(8)]={text:v.text||{},ink:Array.isArray(v.ink)?v.ink:[]}}catch(e){}}}
+  return out;
+}
+function backupUI(){
+  const msg=t=>$('bkmsg').textContent=t,last=()=>{try{const d=ls?.getItem('planner:ui-lastbackup');$('bklast').textContent=d?'Última cópia: '+new Date(+d).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'}):'Ainda não fizeste nenhuma cópia.'}catch(e){}};last();
+  $('bkexp').onclick=async()=>{msg('A preparar…');
+    const data=await allData(),n=Object.keys(data).length;
+    const now=new Date(),name=`PlannerNM-copia-${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.json`;
+    const json=JSON.stringify({app:'planner-nm',format:1,exported:now.toISOString(),pages:n,data});
+    const done=()=>{try{ls?.setItem('planner:ui-lastbackup',String(Date.now()))}catch(e){}last()};
+    if(CAP&&CAP.Filesystem){
+      try{
+        let saved='';try{await CAP.Filesystem.writeFile({path:'PlannerNM/'+name,data:json,directory:'DOCUMENTS',encoding:'utf8',recursive:true});saved=' Também ficou em Documentos/PlannerNM.'}catch(e){console.warn(e)}
+        const w=await CAP.Filesystem.writeFile({path:name,data:json,directory:'CACHE',encoding:'utf8'});done();
+        if(CAP.Share){msg(`Cópia criada (${n} páginas).${saved} Escolhe onde a guardar, por exemplo Google Drive.`);try{await CAP.Share.share({title:'Cópia Planner NM',files:[w.uri],dialogTitle:'Guardar cópia de segurança'})}catch(e){}}
+        else msg(`Cópia criada (${n} páginas).${saved}`);
+        return;
+      }catch(e){console.warn(e)}
+    }
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+    $('bktxt').value=json;$('bkfall').style.display='';done();
+    msg(`Cópia criada (${n} páginas). Se o ficheiro não descarregou, copia o texto abaixo e guarda-o num ficheiro .json.`);
+  };
+  $('bkcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('bktxt').value);msg('Texto copiado.')}catch(e){$('bktxt').select();msg('Seleciona o texto e copia.')}};
+  let pending=null;
+  $('bkfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';const info=$('bkinfo');if(!f)return;
+    try{const o=JSON.parse(await f.text());if(!o||o.app!=='planner-nm'||!o.data||typeof o.data!=='object')throw 0;
+      pending=o;const n=Object.keys(o.data).length;
+      info.innerHTML='';const p=document.createElement('div');p.textContent=`Cópia de ${new Date(o.exported).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'})} com ${n} páginas.`;info.append(p);
+      const b=document.createElement('button');b.className='ib acc wide';b.textContent='Repor esta cópia';info.append(b);
+      b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Confirmar: substituir pelas páginas da cópia?';return}
+        b.disabled=true;b.textContent='A repor…';
+        try{let c=0;for(const[k,v]of Object.entries(pending.data)){if(!/^[\w-]+$/.test(k)||k.startsWith('ui-'))continue;
+            const val={text:(v&&typeof v.text==='object'&&v.text)||{},ink:Array.isArray(v&&v.ink)?v.ink:[],at:Date.now()};
+            if(mode==='db')await col.doc(k).set(val);else ls.setItem('planner:'+k,JSON.stringify(val));delete cache[k];c++}
+          NB=null;book=null;for(const x in HC)delete HC[x];
+          info.textContent=`Cópia reposta: ${c} páginas.`}
+        catch(err){console.warn(err);info.textContent='Não foi possível repor a cópia. Tenta outra vez.'}};
+    }catch(err){pending=null;info.textContent='Este ficheiro não é uma cópia do Planner NM.'}};
+}
 
 /* ---------- start ---------- */
 rail();header();tray();
