@@ -37,8 +37,8 @@ jobs:
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           for f in Planner-NM.apk Planner-NM-sem-localizacao.apk; do
-            echo "== $f"; $BT/apksigner verify --print-certs $f | grep -E "Signer #1 certificate (DN|SHA-256)"
-            $BT/aapt2 dump badging $f | grep -E "^package:|sdkVersion|uses-permission|debuggable|testOnly"
+            echo "== $f"; $BT/apksigner verify --verbose --print-certs $f 2>&1 | grep -vE "^WARNING" | head -12
+            $BT/aapt2 dump badging $f 2>&1 | grep -E "^package:|sdkVersion|uses-permission|debuggable|testOnly" || true
           done
       - uses: actions/upload-artifact@v4
         with:
