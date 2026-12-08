@@ -17,44 +17,34 @@ jobs:
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      # Mesma chave de assinatura em todas as versões: o Android aceita instalar por cima
-      - run: mkdir -p ~/.android && cp ci/debug.keystore ~/.android/debug.keystore
-      # Versão visível dentro da app
       - run: echo "window.APP_VERSION='$VERSION_NAME';" >> www/config.js
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
-      - run: python3 ci/patch-android.py
-      # Cada build tem um versionCode maior que o anterior, para o Android a tratar como atualização
-      - run: |
-          cat >> android/app/build.gradle <<'GRADLE'
-
-          android {
-              signingConfigs {
-                  debug {
-                      storeFile file("${rootDir}/../ci/debug.keystore")
-                      storePassword 'android'
-                      keyAlias 'androiddebugkey'
-                      keyPassword 'android'
-                  }
-              }
-          }
-          GRADLE
-      - run: |
+      - name: Número de versão (cada build maior que o anterior)
+        run: |
           sed -i -E "s/versionCode [0-9]+/versionCode $VERSION_CODE/; s/versionName \"[^\"]*\"/versionName \"$VERSION_NAME\"/" android/app/build.gradle
           grep -E "versionCode|versionName" android/app/build.gradle
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Planner-NM.apk
-      - name: Verificar o APK (assinatura e manifesto)
+      - run: cp -r android android-noloc
+      - run: python3 ci/patch-android.py android full
+      - run: python3 ci/patch-android.py android-noloc noloc
+      - run: cd android && chmod +x gradlew && ./gradlew assembleRelease
+      - run: cd android-noloc && chmod +x gradlew && ./gradlew assembleRelease
+      - run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Planner-NM.apk
+          cp android-noloc/app/build/outputs/apk/release/app-release.apk Planner-NM-sem-localizacao.apk
+      - name: Verificar os APK
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          $BT/apksigner verify --verbose --print-certs Planner-NM.apk
-          $BT/aapt2 dump badging Planner-NM.apk | head -40
+          for f in Planner-NM.apk Planner-NM-sem-localizacao.apk; do
+            echo "== $f"; $BT/apksigner verify --print-certs $f | grep -E "Signer #1 certificate (DN|SHA-256)"
+            $BT/aapt2 dump badging $f | grep -E "^package:|sdkVersion|uses-permission|debuggable|testOnly"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: planner-nm-apk
-          path: Planner-NM.apk
+          path: Planner-NM*.apk
       - name: Publicar como release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v$VERSION_NAME" Planner-NM.apk --title "Planner NM v$VERSION_NAME" --notes "Instala por cima da versão anterior." --latest
+        run: gh release create "v$VERSION_NAME" Planner-NM.apk Planner-NM-sem-localizacao.apk --title "Planner NM v$VERSION_NAME" --notes "Instala por cima da versão anterior." --latest
