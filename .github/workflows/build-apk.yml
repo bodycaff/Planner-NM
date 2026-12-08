@@ -24,6 +24,7 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
+      - run: python3 ci/patch-android.py
       # Cada build tem um versionCode maior que o anterior, para o Android a tratar como atualização
       - run: |
           cat >> android/app/build.gradle <<'GRADLE'

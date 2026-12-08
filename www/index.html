@@ -100,6 +100,20 @@ textarea:focus,input.t:focus{background:color-mix(in srgb,var(--a) 7%,transparen
 .list .regl{color:var(--mut);font-size:15px}.list .regl select{font-size:16px;height:40px;background:var(--bar);color:var(--ink);border-color:var(--line)}
 .mm td.lv{background:#ffe08a;color:#5c4200;font-weight:700;border-radius:.6cqw}.mm td.lv.hd{background:linear-gradient(135deg,#ffe08a 50%,color-mix(in srgb,var(--s) 30%,#fff) 50%)}
 .lvt{color:#9a6b00!important}.cell.lvc{background:#fff6d6}
+.wknow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wknow>div{flex:1;min-width:160px}.wknow b{display:block;font-size:34px;line-height:1.1;color:var(--acc)}.wknow span{color:var(--mut);font-size:14px}
+.wkbtn{min-height:52px;padding:0 22px;font-weight:600}
+.wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wkh{font-size:11px;color:var(--mut);text-align:center;padding:2px 0}
+.wkd{min-height:64px;border:1px solid var(--line);border-radius:10px;background:transparent;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:4px 5px;cursor:pointer;text-align:left;overflow:hidden}
+.wkd .n{font-weight:600;font-size:13px}.wkd .w{font-size:12px}.wkd .x{font-size:11px;font-weight:700;color:#1f8a4c}.wkd .tg{font-size:10px;color:var(--acc)}
+.wkd.off{background:color-mix(in srgb,var(--ink) 4%,transparent)}.wkd.td{border:2px solid var(--acc)}.wkd.sel{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.wkrow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:6px 0}.wkrow label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut);flex:1;min-width:90px}.wkrow .w2{flex:3;min-width:180px}
+.wkrow input{height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bar);color:var(--ink);padding:0 8px;font-size:16px;width:100%}
+.wkrow .chk{flex-direction:row;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-width:110px;height:42px}.wkrow .chk input{width:20px;height:20px;accent-color:var(--acc)}
+.wkset summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+@media(max-width:600px){.wkd{min-height:56px;padding:3px}.wkd .w{font-size:11px}.wkd .x{font-size:10px}.wkrow.sch label:not(.chk){min-width:70px}}
+.geo{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.geo h5{margin:0 0 8px;font-size:15px}
+.geol{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.geol span{color:var(--mut)}
+.tg.auto{font-size:11px;color:#1f8a4c;margin-top:8px;font-weight:600}
 .bkp{font-size:14px;color:var(--mut);margin:4px 0 10px}.ib.wide{width:100%;margin:4px 0}
 .lvs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.lvk{flex:1;min-width:130px;background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:12px;padding:10px 12px}
 .lvk b{display:block;font-size:28px;line-height:1.1;color:var(--acc)}.lvk span{font-size:13px;color:var(--mut)}
@@ -235,6 +249,8 @@ const I={
  listi:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',pagei:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
  leave:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 3v17a2 2 0 0 1-4 0"/>',
  backup:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+ work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
 };
 const ic=(n,l)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>${l?`<span>${l}</span>`:''}`;
@@ -278,7 +294,7 @@ function theme(){
 }
 
 /* ---------- navigation ---------- */
-const NAV=[['today','Hoje'],['week','Semana'],['month','Mês'],['year','Ano'],['leave','Férias'],['goals','Objetivos'],['income','Rendimento'],['book','Caderno'],['backup','Cópia']];
+const NAV=[['today','Hoje'],['week','Semana'],['month','Mês'],['year','Ano'],['leave','Férias'],['work','Trabalho'],['goals','Objetivos'],['income','Rendimento'],['book','Caderno'],['backup','Cópia']];
 function rail(){$('rail').innerHTML='<div class="logo">NM</div>'+(window.APP_VERSION?`<div class="ver">v${String(window.APP_VERSION).replace(/[^0-9.]/g,'')}</div>`:'')+NAV.map(([v,l])=>`<button class="nv ${S.view===v?'on':''}" data-nv="${v}">${ic(v)}<span>${l}</span></button>`).join('')}
 function header(){
   const d=S.d;let t='',s='';
@@ -286,19 +302,20 @@ function header(){
   else if(S.view==='week'){const[wy,w]=isoWeek(d);const mo=weekMonday(wy,w),su=new Date(mo.getFullYear(),mo.getMonth(),mo.getDate()+6);t=`Semana ${w}`;s=`${mo.getDate()} ${MS[mo.getMonth()]} – ${su.getDate()} ${MS[su.getMonth()]} ${su.getFullYear()}`}
   else if(S.view==='month'){t=`${MON[S.m]} ${S.y}`;s=SEASON[seasonOf(S.m)].n}
   else if(S.view==='book'){t=NB?curBk().name:'Caderno';s=book?`Página ${S.pg+1} de ${book.length}`:''}
+  else if(S.view==='work'){t=`Trabalho · ${MON[S.m]} ${S.y}`;s='Horário e horas extra'}
   else if(S.view==='backup'){t='Cópia de segurança';s='Guardar e repor as tuas notas'}
   else{t={year:'Ano',leave:'Férias',goals:'Objetivos',income:'Rendimento'}[S.view]+' '+S.y;s=SEASON[seasonOf(T.m)].n}
   const today=!(S.view==='today'||(S.view==='day'&&isToday(d.getFullYear(),d.getMonth(),d.getDate())));
   $('hdr').innerHTML=`<button class="ib" data-h="-1" aria-label="Anterior">${ic('prev')}</button>
    <div class="ttl">${t}<small>${s}</small></div>
-   <span class="st" id="st"></span>${S.view!=='book'&&S.view!=='leave'&&S.view!=='backup'?`<button class="ib" data-h="lay" title="${listMode()?'Ver como página':'Ver como lista'}" aria-label="Mudar formato">${ic(listMode()?'pagei':'listi')}</button>`:''}${today?'<button class="ib acc" data-h="today">Hoje</button>':''}
+   <span class="st" id="st"></span>${S.view!=='book'&&S.view!=='leave'&&S.view!=='backup'&&S.view!=='work'?`<button class="ib" data-h="lay" title="${listMode()?'Ver como página':'Ver como lista'}" aria-label="Mudar formato">${ic(listMode()?'pagei':'listi')}</button>`:''}${today?'<button class="ib acc" data-h="today">Hoje</button>':''}
    <button class="ib" data-h="1" aria-label="Seguinte">${ic('next')}</button>`;status();
 }
 function step(n){
   const d=S.d;
   if(S.view==='today'||S.view==='day'){S.view='day';S.d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
   else if(S.view==='week')S.d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*n);
-  else if(S.view==='month'){S.m+=n;if(S.m<0){S.m=11;S.y--}if(S.m>11){S.m=0;S.y++}}
+  else if(S.view==='month'||S.view==='work'){S.m+=n;if(S.m<0){S.m=11;S.y--}if(S.m>11){S.m=0;S.y++}}
   else if(S.view==='book'){S.pg=Math.max(0,Math.min(book.length-1,S.pg+n));$('ph'+S.pg)?.scrollIntoView({behavior:'smooth',block:'start'});return header()}
   else S.y+=n;
   if(S.view==='day'||S.view==='week')S.y=S.d.getFullYear();
@@ -462,8 +479,13 @@ L.backup=()=>({key:'ui-backup',html:
   card('REPOR CÓPIA',`<p class="bkp">Escolhe um ficheiro de cópia (.json). As páginas que estão na cópia substituem as atuais com o mesmo nome; o resto fica como está.</p>
    <label class="ib wide" style="cursor:pointer">Escolher ficheiro…<input type="file" id="bkfile" accept="application/json,.json,text/plain" style="display:none"></label>
    <div id="bkinfo" class="bkp" role="status"></div>`)});
+L.work=()=>({key:`${S.y}-work-${pad(S.m+1)}`,html:
+  `<div class="card" id="wknow"></div><div class="card"><h4><span>RESUMO DE ${MON[S.m].toUpperCase()}</span></h4><div class="lvs" id="wksum"></div></div>
+   <div class="card"><h4><span>CALENDÁRIO DE TRABALHO</span><span class="tlabel" style="padding:0">toca num dia para editar</span></h4><div class="wkg" id="wkcal"></div></div>
+   <div class="card" id="wked" style="display:none"></div>
+   <details class="card wkset"><summary>Horário normal e valores</summary><div id="wkset"></div></details>`});
 L.today=L.day;
-const listMode=()=>S.view==='leave'||S.view==='backup'||S.view!=='book'&&(S.layout==='list'||(S.layout!=='page'&&innerWidth<600));
+const listMode=()=>S.view==='leave'||S.view==='work'||S.view==='backup'||S.view!=='book'&&(S.layout==='list'||(S.layout!=='page'&&innerWidth<600));
 addEventListener('resize',()=>{const lm=listMode();if(lm!==lastLM)show()});let lastLM=null;
 
 /* ---------- notebook: named blocks of pages ---------- */
@@ -534,6 +556,7 @@ async function show_(){
   if(S.view==='income')totals(data);
   if(S.view==='leave')leaveUI(data);
   if(S.view==='backup')return backupUI();
+  if(S.view==='work')return workUI(data,my);
   if(lm){if(data.ink.length)pg.insertAdjacentHTML('afterbegin','<div class="card" style="font-size:13px;color:var(--mut)">Esta página tem escrita à mão — muda para o modo Página para a ver.</div>');return}
   const c=pg.querySelector('canvas');c.dataset.k=key;setActive(c);bindInk(c);sizeCanvas(c);
 }
@@ -696,7 +719,7 @@ function backupUI(){
         return;
       }catch(e){console.warn(e)}
     }
-    try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+    try{const dl=window.claude?.use?await claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:json});done();msg(`Cópia criada (${n} páginas) e descarregada.`);return}}catch(e){console.warn(e)}
     $('bktxt').value=json;$('bkfall').style.display='';done();
     msg(`Cópia criada (${n} páginas). Se o ficheiro não descarregou, copia o texto abaixo e guarda-o num ficheiro .json.`);
   };
@@ -718,9 +741,122 @@ function backupUI(){
     }catch(err){pending=null;info.textContent='Este ficheiro não é uma cópia do Planner NM.'}};
 }
 
+/* ---------- work hours & overtime ---------- */
+const WDN=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const tmin=t=>{if(!t||!/^\d{1,2}:\d{2}$/.test(t))return null;const[h,m]=t.split(':').map(Number);return h*60+m};
+const fh=m=>{const s=m<0?'−':'';m=Math.abs(Math.round(m));return `${s}${Math.floor(m/60)}h${pad(m%60)}`};
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+function wkDefaults(t){if(!t.sched){t.sched={};for(let i=0;i<7;i++)t.sched[i]={on:i>0&&i<6,s:'09:00',e:'17:30',b:30}}if(t.mult==null)t.mult=1.5;if(t.tol==null)t.tol=0;return t}
+function planned(set,y,m,d){if(hol(y,m,d)||leaveOn(y,m,d))return 0;const sc=set.sched[new Date(y,m,d).getDay()];if(!sc||!sc.on)return 0;const a=tmin(sc.s),b=tmin(sc.e);if(a==null||b==null)return 0;return Math.max(0,(b>a?b-a:b+1440-a)-(+sc.b||0))}
+function worked(set,day,y,m,d,live){if(!day||!Array.isArray(day.s)||!day.s.length)return 0;let t=0;
+  for(const x of day.s){const a=tmin(x.i);let b=tmin(x.o);if(a==null)continue;if(b==null){if(!live)continue;b=tmin(nowHM())}t+=b>=a?b-a:b+1440-a}
+  const sc=set.sched[new Date(y,m,d).getDay()],brk=day.b!=null&&day.b!==''?+day.b:(sc&&sc.on&&t>=360?+sc.b||0:0);return Math.max(0,t-brk)}
+async function workUI(data,my){
+  const sd=await load('work-settings');if(my!==seq)return;const set=wkDefaults(sd.text);
+  const t=data.text;if(!t.days||typeof t.days!=='object')t.days={};
+  const key=`${S.y}-work-${pad(S.m+1)}`,tk=`${T.y}-work-${pad(T.m+1)}`,td=await load(tk);if(my!==seq)return;if(!td.text.days)td.text.days={};
+  let sel=null;
+  const isOpen=()=>{const day=td.text.days[T.d];return day&&day.s&&day.s.length&&!day.s[day.s.length-1].o};
+  function now(){const el=$('wknow'),day=td.text.days[T.d],w=worked(set,day,T.y,T.m,T.d,true),p=planned(set,T.y,T.m,T.d),open=isOpen();
+    el.innerHTML=`<h4><span>HOJE · ${T.d} ${MS[T.m]}</span><span class="tlabel" style="padding:0">${p?'previsto '+fh(p):'dia sem horário'}</span></h4>
+     <div class="wknow"><div><b>${fh(w)}</b><span>${open?'a trabalhar desde '+escH(day.s[day.s.length-1].i):w?'trabalhadas hoje':'ainda não começaste'}${w>p&&p?' · +'+fh(w-p)+' extra':''}</span></div>
+     <button class="ib ${open?'':'acc'} wkbtn" id="wkclock">${open?'Terminar trabalho':'Começar trabalho'}</button></div>`;
+    $('wkclock').onclick=()=>{const d=td.text.days[T.d]||(td.text.days[T.d]={s:[]});if(isOpen())d.s[d.s.length-1].o=nowHM();else d.s.push({i:nowHM(),o:'',src:'manual'});save(tk);draw()}}
+  function sum(){const dim=new Date(S.y,S.m+1,0).getDate();let W=0,P=0,X=0,B=0;
+    for(let d=1;d<=dim;d++){const past=new Date(S.y,S.m,d)<=new Date(T.y,T.m,T.d);const w=worked(set,t.days[d],S.y,S.m,d,S.y===T.y&&S.m===T.m&&d===T.d),p=planned(set,S.y,S.m,d);
+      if(!w)continue;W+=w;P+=p;const df=w-p;if(df>(+set.tol||0))X+=df;B+=df}
+    const val=(+set.rate||0)*(+set.mult||1)*X/60;
+    $('wksum').innerHTML=`<div class="lvk"><b>${fh(W)}</b><span>trabalhadas nos dias registados (previstas ${fh(P)})</span></div><div class="lvk"><b>${fh(X)}</b><span>horas extra</span></div><div class="lvk"><b>${fh(B)}</b><span>saldo do mês</span></div>${set.rate?`<div class="lvk"><b>£${val.toFixed(2)}</b><span>valor das horas extra</span></div>`:''}`}
+  function cal(){const off=(new Date(S.y,S.m,1).getDay()+6)%7,dim=new Date(S.y,S.m+1,0).getDate();let h=DW.map(x=>`<div class="wkh">${x}</div>`).join('')+'<div></div>'.repeat(off);
+    for(let d=1;d<=dim;d++){const w=worked(set,t.days[d],S.y,S.m,d,S.y===T.y&&S.m===T.m&&d===T.d),p=planned(set,S.y,S.m,d),df=w-p,hn=hol(S.y,S.m,d),ln=leaveOn(S.y,S.m,d);
+      h+=`<button class="wkd ${isToday(S.y,S.m,d)?'td':''} ${sel===d?'sel':''} ${!p?'off':''}" data-wd="${d}"><span class="n">${d}</span>${w?`<span class="w">${fh(w)}</span>`:''}${w&&df>(+set.tol||0)?`<span class="x">+${fh(df)}</span>`:''}${hn?'<span class="tg">feriado</span>':ln?'<span class="tg lvt">férias</span>':''}</button>`}
+    $('wkcal').innerHTML=h}
+  function editor(){const el=$('wked');if(!sel){el.style.display='none';return}el.style.display='';const day=t.days[sel]||{s:[]},sc=set.sched[new Date(S.y,S.m,sel).getDay()];
+    el.innerHTML=`<h4><span>${WDN[new Date(S.y,S.m,sel).getDay()].toUpperCase()}, ${sel} ${MS[S.m].toUpperCase()}</span><button class="ib" data-we="close">Fechar</button></h4>
+     ${(day.s||[]).map((x,i)=>`${x.src&&x.src!=='manual'?`<div class="tg auto">registo automático${String(x.src).includes('wifi')?' · confirmado pelo Wi-Fi':''}</div>`:''}<div class="wkrow"><label>Entrada<input type="time" data-wi="${i}" value="${escH(x.i)}"></label><label>Saída<input type="time" data-wo="${i}" value="${escH(x.o||'')}"></label><button class="ib" data-wdel="${i}" aria-label="Apagar">${ic('trash')}</button></div>`).join('')||'<div class="tlabel" style="padding:4px 0">Sem registos neste dia.</div>'}
+     <button class="ib wide" data-we="add">${ic('plus')} Adicionar período</button>
+     <div class="wkrow"><label>Pausa (min)<input type="number" inputmode="numeric" id="wkb" value="${day.b??''}" placeholder="${sc&&sc.on?sc.b:0}"></label><label class="w2">Nota<input id="wkn" value="${escH(day.n||'')}" maxlength="60"></label></div>`;
+    const commit=()=>{t.days[sel]=day;if(!day.s.length&&day.b==null&&!day.n)delete t.days[sel];save(key);if(key===tk)td.text=t;cal();sum();now()};
+    el.oninput=e=>{const x=e.target;if(x.dataset.wi)day.s[+x.dataset.wi].i=x.value;else if(x.dataset.wo)day.s[+x.dataset.wo].o=x.value;else if(x.id==='wkb')day.b=x.value===''?undefined:+x.value;else if(x.id==='wkn')day.n=x.value;commit()};
+    el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.we==='close'){sel=null;cal();return editor()}
+      if(b.dataset.we==='add'){if(!day.s)day.s=[];day.s.push({i:sc&&sc.on?sc.s:'09:00',o:sc&&sc.on?sc.e:'17:00',src:'manual'});commit();return editor()}
+      if(b.dataset.wdel){day.s.splice(+b.dataset.wdel,1);commit();editor()}}}
+  function settings(){const el=$('wkset');
+    el.innerHTML=`<p class="bkp">O horário normal serve para calcular as horas previstas. Feriados e dias de férias contam como 0 horas previstas.</p>
+     ${[1,2,3,4,5,6,0].map(i=>{const x=set.sched[i];return `<div class="wkrow sch"><label class="chk"><input type="checkbox" data-son="${i}" ${x.on?'checked':''}>${WDN[i]}</label><label>Início<input type="time" data-ss="${i}" value="${escH(x.s)}"></label><label>Fim<input type="time" data-se="${i}" value="${escH(x.e)}"></label><label>Pausa<input type="number" data-sb="${i}" value="${+x.b||0}" inputmode="numeric"></label></div>`}).join('')}
+     <div class="wkrow"><label>Valor/hora (£)<input type="number" step="0.01" id="wkrate" value="${set.rate??''}" placeholder="ex.: 18.50"></label><label>Multiplicador extra<input type="number" step="0.05" id="wkmult" value="${set.mult}"></label><label>Tolerância (min)<input type="number" id="wktol" value="${set.tol}"></label></div>
+     <div class="wkrow"><label class="w2">Wi-Fi do trabalho (nome da rede)<input id="wkssid" value="${escH(set.ssid||'')}" placeholder="ex.: EMPRESA-STAFF"></label></div>
+     <div id="wkgeo"></div>`;geoPanel(set,()=>{cal();sum();now()});
+    el.oninput=e=>{const x=e.target,d=x.dataset;
+      if(d.son)set.sched[d.son].on=x.checked;else if(d.ss)set.sched[d.ss].s=x.value;else if(d.se)set.sched[d.se].e=x.value;else if(d.sb)set.sched[d.sb].b=+x.value||0;
+      else if(x.id==='wkrate')set.rate=x.value===''?undefined:+x.value;else if(x.id==='wkmult')set.mult=+x.value||1;else if(x.id==='wktol')set.tol=+x.value||0;else if(x.id==='wkssid')set.ssid=x.value.trim();
+      save('work-settings');cal();sum();now()}}
+  function draw(){if(key===tk)t.days=td.text.days;now();sum();cal();editor()}
+  $('wkcal').onclick=e=>{const b=e.target.closest('[data-wd]');if(!b)return;sel=+b.dataset.wd;cal();editor();$('wked').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  settings();draw();
+  clearInterval(window.__wkt);window.__wkt=setInterval(()=>{if(S.view!=='work'||!$('wknow'))return clearInterval(window.__wkt);if(isOpen()){now();sum();cal()}},60000);
+}
+
+/* ---------- automatic clock-in by location (Android app only) ---------- */
+const GEO=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Geofence;
+async function geoSync(){
+  const G=GEO();if(!G)return 0;let r;try{r=await G.drain()}catch(e){return 0}
+  const evs=((r&&r.events)||[]).filter(e=>e&&(e.type==='enter'||e.type==='exit')&&e.t).sort((a,b)=>a.t-b.t);if(!evs.length)return 0;
+  const set=wkDefaults((await load('work-settings')).text);
+  for(const ev of evs){
+    const d=new Date(ev.t),k=`${d.getFullYear()}-work-${pad(d.getMonth()+1)}`,doc=await load(k);if(!doc.text.days||typeof doc.text.days!=='object')doc.text.days={};
+    const day=doc.text.days[d.getDate()]||(doc.text.days[d.getDate()]={s:[]});if(!Array.isArray(day.s))day.s=[];
+    const hm=pad(d.getHours())+':'+pad(d.getMinutes()),wifi=!!(set.ssid&&ev.ssid&&ev.ssid.toLowerCase()===set.ssid.toLowerCase()),last=day.s[day.s.length-1];
+    if(ev.type==='enter'){
+      if(last&&!last.o){}                                                         // already inside
+      else if(last&&last.o&&tmin(hm)>=tmin(last.o)&&tmin(hm)-tmin(last.o)<=15)last.o='';   // left briefly: join the periods
+      else day.s.push({i:hm,o:'',src:'gps'+(wifi?'+wifi':'')});
+    }else if(last&&!last.o){last.o=hm;if(wifi&&!String(last.src).includes('wifi'))last.src=String(last.src||'gps')+'+wifi'}
+    save(k);
+  }
+  return evs.length;
+}
+async function geoPanel(set,refresh){
+  const el=$('wkgeo');if(!el)return;const G=GEO();
+  if(!G){el.innerHTML='<p class="bkp">Registo automático por localização: só funciona na app Android instalada no telemóvel. Aqui registas com o botão Começar/Terminar ou à mão.</p>';return}
+  let st={};try{st=await G.status()}catch(e){}
+  const ok=v=>v==='granted';const g=set.geo;
+  el.innerHTML=`<div class="geo"><h5>Registo automático por localização</h5>
+   <div class="geol"><span>Escritório</span><b>${g?`guardado (±${Math.round(g.acc||0)} m)`:'ainda não definido'}</b></div>
+   <button class="ib wide" id="ggeo">${ic('pin')} Estou no escritório — guardar esta localização</button>
+   <div class="wkrow"><label>Raio da zona (m)<input type="number" id="grad" inputmode="numeric" value="${g&&g.r||150}" min="100" max="1000"></label></div>
+   <div class="geol"><span>Localização</span><b>${ok(st.location)?'✓ permitida':'✕ não permitida'}</b></div>
+   <div class="geol"><span>Localização "Permitir sempre"</span><b>${ok(st.background)?'✓ sim':'✕ não'}</b></div>
+   <div class="geol"><span>Notificações</span><b>${ok(st.notifications)?'✓ sim':'— não'}</b></div>
+   ${!ok(st.background)?'<button class="ib wide" id="gset">Abrir definições da app (Localização → Permitir sempre)</button>':''}
+   <button class="ib wide ${st.active?'':'acc'}" id="gon">${st.active?'Desligar registo automático':'Ligar registo automático'}</button>
+   <div class="geol"><span>Estado</span><b>${st.active?'ativo — a vigiar a zona do escritório':'desligado'}</b></div>
+   <div id="gmsg" class="bkp" role="status"></div></div>`;
+  const msg=t=>{const m=$('gmsg');if(m)m.textContent=t};
+  const restart=async()=>{if(st.active&&set.geo)try{await G.start({lat:set.geo.lat,lng:set.geo.lng,radius:set.geo.r||150})}catch(e){msg('Não foi possível atualizar a zona: '+e.message)}};
+  $('ggeo').onclick=async()=>{msg('A obter a localização…');
+    try{const p=await G.requestLocation();if(!ok(p.location)){msg('Sem autorização de localização.');return}
+      const pos=await G.currentPosition();set.geo={lat:pos.lat,lng:pos.lng,acc:pos.accuracy,r:(set.geo&&set.geo.r)||150};save('work-settings');await restart();geoPanel(set,refresh)}
+    catch(e){msg('Não consegui obter a localização. Liga o GPS e tenta outra vez.')}};
+  $('grad').onchange=async e=>{if(!set.geo)return;set.geo.r=Math.max(100,Math.min(1000,+e.target.value||150));save('work-settings');await restart();msg('Raio atualizado.')};
+  const gs=$('gset');if(gs)gs.onclick=()=>G.openSettings();
+  $('gon').onclick=async()=>{
+    try{
+      if(st.active){await G.stop();return geoPanel(set,refresh)}
+      if(!set.geo){msg('Primeiro guarda a localização do escritório (tens de estar lá).');return}
+      const p=await G.requestLocation();if(!ok(p.location)){msg('Sem autorização de localização.');return}
+      const b=await G.requestBackground();
+      if(!ok(b.background)){msg('Falta escolher "Permitir sempre" na localização. Toca em "Abrir definições da app" → Autorizações → Localização → Permitir sempre, e volta a tocar em Ligar.');return geoPanel(set,refresh).then(()=>msg('Falta escolher "Permitir sempre" na localização. Toca em "Abrir definições da app" → Autorizações → Localização → Permitir sempre, e volta a tocar em Ligar.'))}
+      try{await G.requestNotifications()}catch(e){}
+      await G.start({lat:set.geo.lat,lng:set.geo.lng,radius:set.geo.r||150});
+      await geoPanel(set,refresh);msg('Ligado. A entrada e a saída do escritório passam a ser registadas sozinhas.');
+    }catch(e){msg('Não foi possível ligar: '+(e&&e.message||e))}};
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)geoSync().then(n=>{if(n)show()})});
+
 /* ---------- start ---------- */
 rail();header();tray();
-initDb().then(show).catch(e=>{console.warn(e);show()});
+initDb().then(()=>geoSync().catch(()=>0)).then(show).catch(e=>{console.warn(e);show()});
 }
 </script>
 </body>
