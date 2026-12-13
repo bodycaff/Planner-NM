@@ -1,3 +1,9 @@
-// Sem Firebase: as notas ficam guardadas só neste dispositivo.
-// Para ativar login e sincronização, substitui null pelo firebaseConfig (ver LEIA-ME.md).
-window.PLANNER_FIREBASE = null;
+// Projeto Firebase "planner-nm": login por email e dados guardados por conta (Firestore, Londres).
+window.PLANNER_FIREBASE = {
+  apiKey: "AIzaSyCD3GCdio4FLTXwky9H_Ql4yNhAfUd1NeI",
+  authDomain: "planner-nm.firebaseapp.com",
+  projectId: "planner-nm",
+  storageBucket: "planner-nm.firebasestorage.app",
+  messagingSenderId: "763335706059",
+  appId: "1:763335706059:web:2581237ea02c35176ae24e"
+};
